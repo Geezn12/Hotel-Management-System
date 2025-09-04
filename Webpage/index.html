@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🏨 Hotel Management System</h1>
+    <nav>
+      <button onclick="showSection('rooms')">Rooms</button>
+      <button onclick="showSection('customers')">Customers</button>
+      <button onclick="showSection('bookings')">Bookings</button>
+      <button onclick="showSection('bills')">Billing</button>
+      <button onclick="showSection('reports')">Reports</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rooms" class="content">
+      <h2>Rooms</h2>
+      <form id="roomForm">
+        <input type="text" id="roomNumber" placeholder="Room Number" required>
+        <input type="text" id="roomType" placeholder="Room Type" required>
+        <input type="number" id="roomPrice" placeholder="Price" required>
+        <button type="submit">Add Room</button>
+      </form>
+      <ul id="roomsList"></ul>
+    </section>
+
+    <section id="customers" class="content hidden">
+      <h2>Customers</h2>
+      <form id="customerForm">
+        <input type="text" id="customerName" placeholder="Customer Name" required>
+        <input type="email" id="customerEmail" placeholder="Email" required>
+        <input type="text" id="customerPhone" placeholder="Phone" required>
+        <button type="submit">Add Customer</button>
+      </form>
+      <ul id="customersList"></ul>
+    </section>
+
+    <section id="bookings" class="content hidden">
+      <h2>Bookings</h2>
+      <form id="bookingForm">
+        <input type="number" id="bookingCustomerId" placeholder="Customer ID" required>
+        <input type="number" id="bookingRoomId" placeholder="Room ID" required>
+        <input type="date" id="checkIn" required>
+        <input type="date" id="checkOut" required>
+        <button type="submit">Create Booking</button>
+      </form>
+      <ul id="bookingsList"></ul>
+    </section>
+
+    <section id="bills" class="content hidden">
+      <h2>Billing</h2>
+      <form id="billForm">
+        <input type="number" id="billBookingId" placeholder="Booking ID" required>
+        <button type="submit">Generate Bill</button>
+      </form>
+      <ul id="billsList"></ul>
+    </section>
+
+    <section id="reports" class="content hidden">
+      <h2>Reports</h2>
+      <button onclick="fetchReports()">Generate Report</button>
+      <div id="reportData"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
